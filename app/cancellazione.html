@@ -1,9 +1,10 @@
 <!doctype html>
 <!--
  Pagina per chiedere la cancellazione dei dati di Io Conto, anche senza l'app (Google Play, sezione Sicurezza dei dati).
- 26 novembre 2026. Descrive quello che il server fa a questa data (stack/ioconto-app/server 1.11.0; contratto
- docs/account-erasure.md; procedure degli operatori in server/ops/README.md «Privacy requests»). Richiesta #18 del
- registro app-backend, voce B6. Tenere allineata con l'informativa (app/privacy-policy.html, sezioni 12 e 15).
+ 8 dicembre 2026 (aggiornata rispetto al 26 novembre 2026 per Io Conto 1.5.1, richiesta #23 del registro app-backend).
+ Descrive quello che il server fa a questa data (stack/ioconto-app/server 1.15.5; contratto docs/account-erasure.md;
+ procedure degli operatori in server/ops/README.md «Privacy requests»). Richiesta #18 e #23 del registro app-backend.
+ Tenere allineata con l'informativa (app/privacy-policy.html v2.5, sezioni 8, 9, 12 e 15).
 -->
 <html lang="it">
 <head>
@@ -52,7 +53,7 @@
 <header class="top"><div class="in">
   <a class="home" href="https://ic.eu.com"><img src="../icon.svg" alt="">Io Conto</a>
   <h1>Cancellare i tuoi dati</h1>
-  <p>App Io Conto per Android (Google Play, <code>com.ioconto</code>) e iPhone · pagina aggiornata il 26 novembre 2026</p>
+  <p>App Io Conto per Android (Google Play, <code>com.ioconto</code>), iPhone e compilazione web · pagina aggiornata l'8 dicembre 2026</p>
 </div></header>
 
 <main>
@@ -65,25 +66,27 @@
   </ul>
 </section>
 
-<h2 id="app">1. Dall'app</h2>
-<p>Nelle versioni dell'app dalla 1.5.0:</p>
+<h2 id="app">1. Dall'app (e dal browser su <code>verifica.ioconto.xyz</code>)</h2>
+<p>Nelle versioni dell'app dalla 1.5.0/1.5.1:</p>
 <ol>
   <li>tocca la <b>bandierina</b> in alto a destra per aprire il menu e scegli <b>Privacy</b>;</li>
   <li>tocca <b>«Cancella profilo e voti»</b> e conferma con <b>«Cancella»</b>.</li>
 </ol>
-<p>Se usi i questionari dei Comuni, l'app cancella prima le tue risposte e la verifica del documento, poi profilo e voti. Se la seconda
+<p>Se usi i questionari dei Comuni, l'app cancella prima le tue risposte e l'eventuale verifica collegata, poi profilo e voti. Se la seconda
 parte non riesce (per esempio senza rete), il pulsante diventa <b>«Completa cancellazione»</b>: toccalo di nuovo quando sei in linea.
 Dopo la cancellazione l'app riparte dalle schermate iniziali con un codice nuovo, che non è collegato a quello cancellato.</p>
-<p>Solo le risposte ai questionari o solo la verifica del documento: menu › <b>Privacy</b> › <b>«Privacy e risposte ai questionari»</b>,
-poi <b>«Cancella le mie risposte»</b> (risposte, questionari aperti e verifica) oppure <b>«Cancella la verifica»</b>. Le stesse voci si
-trovano in <b>«Privacy e risposte»</b> dentro ogni questionario.</p>
+<p><b>Solo le risposte ai questionari e l'eventuale verifica collegata:</b> menu › <b>Privacy</b> › <b>«Privacy e risposte ai questionari»</b>,
+poi <b>«Cancella le mie risposte»</b> (cancella risposte, questionari aperti ed eventuale esito della verifica collegata dalla pagina del Comune).
+Le stesse voci si trovano in <b>«Privacy e risposte»</b> dentro ogni questionario.</p>
+<p><b>Dal browser (<code>verifica.ioconto.xyz</code>):</b> se hai già verificato il documento sulla pagina del Comune, puoi rimuovere in qualsiasi
+momento il pass tecnico salvato su quel browser (cookie <code>ic_vp</code>) toccando <b>«Usa un altro documento»</b>.</p>
 
 <h2 id="email">2. Senza l'app, con una richiesta via email</h2>
 <p>Scrivi a <a href="mailto:privacy@ic.eu.com?subject=Cancellazione%20dati%20Io%20Conto">privacy@ic.eu.com</a> con oggetto
 «Cancellazione dati Io Conto». Puoi farlo anche se hai già disinstallato l'app, o se hai una versione che non ha il pulsante.</p>
 <ul>
-  <li><b>Con il codice per l'assistenza.</b> Lo trovi nell'app, menu › <b>Privacy</b> (si può copiare). Indicalo nel messaggio: ci
-    basta per trovare e cancellare profilo e voti. Il codice serve solo a noi per trovare i dati: non permette a nessuno di vederli o
+  <li><b>Con il codice per l'assistenza o il codice di ricevuta.</b> Il codice per l'assistenza lo trovi nell'app, menu › <b>Privacy</b> (si può copiare). Indicalo nel messaggio: ci
+    basta per trovare e cancellare profilo e voti. Se hai compilato un questionario direttamente nel browser su <code>verifica.ioconto.xyz</code> senza l'app, indica il <b>codice di ricevuta</b> mostrato alla fine del questionario. I codici servono solo a noi per trovare i dati: non permettono a nessuno di vederli o
     cancellarli. Nelle versioni meno recenti puoi indicare il codice dell'app, se l'app te lo mostra.</li>
   <li><b>Se hai disinstallato l'app.</b> Disinstallare non cancella i dati sul server. Reinstallando l'app <b>sullo stesso telefono</b>,
     di solito ritrovi lo stesso codice (su iPhone resta nel portachiavi del telefono, su Android è ricavato dal telefono): a quel punto
@@ -109,7 +112,7 @@ trovano in <b>«Privacy e risposte»</b> dentro ogni questionario.</p>
     <tr><td><b>Risposte ai questionari dei Comuni</b>, questionari aperti e non inviati</td>
         <td>«Cancella le mie risposte» (anche dentro «Cancella profilo e voti»)</td><td>subito</td></tr>
     <tr><td><b>Verifica del documento</b> e conteggio dei tentativi</td>
-        <td>«Cancella la verifica», «Cancella le mie risposte», o la tua richiesta con il codice fiscale</td><td>subito</td></tr>
+        <td>«Cancella le mie risposte» (anche dentro «Cancella profilo e voti»), «Usa un altro documento» nel browser per il pass locale, o la tua richiesta con il codice fiscale</td><td>subito</td></tr>
   </tbody>
 </table></div>
 <p>La foto del documento non è mai conservata, quindi non c'è nulla da cancellare.</p>
@@ -136,11 +139,11 @@ essere prorogato di due mesi, e te lo diciamo entro il primo mese (art. 12 del G
 
 <h2 id="altro">6. Altre informazioni</h2>
 <p>Tutto sul trattamento dei dati, i tuoi diritti e come proporre reclamo al Garante: <a href="privacy-policy">informativa privacy di Io Conto</a>.
-Questionari dei Comuni: <a href="ascolto-civico/privacy">informativa dei questionari</a>.</p>
+Questionari dei Comuni: <a href="ascolto-civico/privacy">informativa dei questionari</a>. Condizioni d'uso: <a href="termini">termini di servizio</a>.</p>
 
 <footer>
-  <p>Io Conto · <a href="mailto:privacy@ic.eu.com">privacy@ic.eu.com</a> · <a href="https://ic.eu.com">ic.eu.com</a></p>
-  <p>Pagina aggiornata il 26 novembre 2026. Lorenzo Cataldi, impresa individuale, Via per la Stazione di Aquino 72, 03030 Castrocielo (FR), partita IVA 03307760607.</p>
+  <p>Io Conto · <a href="mailto:privacy@ic.eu.com">privacy@ic.eu.com</a> · <a href="https://ic.eu.com">ic.eu.com</a> · <a href="termini">Termini di servizio</a> · <a href="assistenza">Assistenza</a></p>
+  <p>Pagina aggiornata l'8 dicembre 2026. Lorenzo Cataldi, impresa individuale, Via per la Stazione di Aquino 72, 03030 Castrocielo (FR), partita IVA 03307760607.</p>
 </footer>
 </main>
 <!--/email_off-->

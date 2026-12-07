@@ -1,6 +1,17 @@
 <!doctype html>
 <!--
-  Privacy e cookie policy di Io Conto, versione 2.4 del 26 novembre 2026 (sostituisce la 2.3 dello stesso giorno).
+  Privacy e cookie policy di Io Conto, versione 2.5 dell'8 dicembre 2026 (sostituisce la 2.4 del 26 novembre 2026).
+  2.5 (richiesta #23 del registro app-backend, server 1.15.5, app 1.5.1):
+  - Dalla versione 1.5.1 l'app non usa la fotocamera e non acquisisce né invia documenti d'identità: quando un Comune
+    attiva la verifica facoltativa sul proprio collegamento, il controllo del fronte del documento avviene fuori dall'app,
+    nel browser del telefono su verifica.ioconto.xyz; l'app riceve soltanto un codice pseudonimo monouso che attesta
+    l'avvenuta verifica (sezioni In breve, 2, 8 e 15; resta invariata la garanzia «il viso sul documento non viene analizzato»
+    e la conservazione di 12 mesi del solo esito).
+  - Aggiunta la compilazione diretta dei questionari nel browser su verifica.ioconto.xyz (quando attivata dal Comune)
+    e l'informativa completa sui cookie tecnici di verifica.ioconto.xyz e link.ioconto.xyz (ic_vs, ic_vp, ic_vr) e
+    sulla bozza temporanea locale cancellata all'invio (sezioni 7, 8, 9 e 12).
+  - Percorsi di cancellazione aggiornati alla 1.5.1 («Cancella le mie risposte», «Cancella profilo e voti», e nel
+    browser «Usa un altro documento» su verifica.ioconto.xyz); collegata la pagina /app/termini nel piè di pagina.
   2.4 (richieste #20 e #22 del registro app-backend): la pagina principale del sito non carica più il carattere da un
   servizio esterno (sezione 9); le versioni dell'app precedenti alla 1.5.0 caricano il carattere dei decreti da Google
   Fonts, la 1.5.0 no (sezione 10); i risultati dei pareri non sono un sondaggio e possono essere sospesi prima delle
@@ -9,8 +20,8 @@
   Precisazione del 27 novembre 2026, senza cambio di versione: tra le fonti degli atti italiani è nominata anche la
   Gazzetta Ufficiale, alla quale rimanda «Fonte ufficiale» nell'app (sezioni 2 e 3).
   2.3: i dati legali del titolare nella sezione 1 (art. 13, par. 1, lett. a GDPR). Nessun nuovo trattamento.
-  Descrive quello che il servizio fa a questa data, verificato sul codice del server (stack/ioconto-app/server, 1.11.0),
-  sul codice dell'app 1.5.0 (stack/ioconto-app/client) e sul server di produzione. Novità della 2.2 (richiesta #18, voci
+  Descrive quello che il servizio fa a questa data, verificato sul codice del server (stack/ioconto-app/server, 1.11.0–1.15.5),
+  sul codice dell'app 1.5.0/1.5.1 (stack/ioconto-app/client) e sul server di produzione. Novità della 2.2 (richiesta #18, voci
   B6-B7): i percorsi reali nell'app (menu della bandierina › Privacy, «Privacy e risposte ai questionari»); la pagina
   ic.eu.com/app/cancellazione per chiedere la cancellazione anche senza l'app; la verifica del documento liberata dagli
   operatori dopo un cambio di telefono (server/api/command/IdentityRelease.ts). Nessun nuovo trattamento.
@@ -65,7 +76,7 @@
 <header class="top"><div class="in">
   <a class="home" href="https://ic.eu.com"><img src="../icon.svg" alt="">Io Conto</a>
   <h1>Privacy e cookie policy</h1>
-  <p>App Io Conto e sito ic.eu.com · versione 2.4 · in vigore dal 26 novembre 2026</p>
+  <p>App Io Conto e siti collegati (ic.eu.com, verifica.ioconto.xyz) · versione 2.5 · in vigore dall'8 dicembre 2026</p>
 </div></header>
 
 <main>
@@ -77,11 +88,14 @@
     <li><b>Il tuo voto sui decreti è un'opinione politica</b>: lo registriamo solo quando confermi di votare, senza il tuo nome, e lo usiamo solo per i risultati nazionali e per regione. Gli altri utenti e i Comuni vedono solo i totali; il singolo voto, senza nome, lo vedono solo le persone autorizzate di Io Conto, quando serve a gestire il servizio o a rispondere alle tue richieste.</li>
     <li><b>La posizione è facoltativa</b>: se la concedi, la usiamo per sapere la tua regione e il tuo Comune e la conserviamo solo arrotondata a circa 1 km. Senza, stimiamo la regione dall'indirizzo IP, sul nostro server.</li>
     <li><b>I questionari dei Comuni</b> («Ascolto civico») hanno un'informativa propria: il titolare è il Comune, che riceve solo risultati complessivi. Le risposte non sono collegate ai tuoi voti.</li>
-    <li><b>La foto del documento</b>, quando fai la verifica dell'identità per un questionario, è letta in pochi secondi e cancellata: non la conserva nessuno.</li>
+    <li><b>La verifica dell'identità (se il Comune la chiede) avviene fuori dall'app, nel browser su <code>verifica.ioconto.xyz</code></b>:
+    dalla versione 1.5.1 l'app non usa la fotocamera e non vede mai il documento (riceve solo un codice monouso che conferma l'esito).
+    La foto del documento è letta in memoria per pochi secondi e subito cancellata; <b>il viso sul documento non viene analizzato</b>,
+    e solo l'esito, il tipo di documento e il Comune (cifrato) restano per 12 mesi.</li>
     <li><b>Server in Germania</b>. Non vendiamo dati e nell'app non c'è pubblicità né profilazione.</li>
-    <li><b>Sul sito ic.eu.com</b> usiamo strumenti di misura e pubblicità di Google e Meta solo se li accetti.</li>
-    <li>Puoi <b>cancellare profilo e voti dall'app</b>, nel menu dell'app (la bandierina in alto a destra) › Privacy (dalla versione 1.5.0), anche dopo averla disinstallata con la pagina
-    <a href="cancellazione">Cancellare i tuoi dati</a>, e chiedere in ogni momento di vedere, correggere o cancellare i tuoi dati: <a href="mailto:privacy@ic.eu.com">privacy@ic.eu.com</a>.</li>
+    <li><b>Sul sito ic.eu.com</b> usiamo strumenti di misura e pubblicità di Google e Meta solo se li accetti; <b>su <code>verifica.ioconto.xyz</code> usiamo solo cookie tecnici essenziali</b> (nessun tracciamento).</li>
+    <li>Puoi <b>cancellare profilo, voti e risposte dall'app</b>, nel menu dell'app (la bandierina in alto a destra) › Privacy (con «Cancella profilo e voti» e «Privacy e risposte ai questionari» › «Cancella le mie risposte»), nel browser con «Usa un altro documento» su <code>verifica.ioconto.xyz</code>, oppure anche dopo aver disinstallato l'app dalla pagina
+    <a href="cancellazione">Cancellare i tuoi dati</a> o scrivendo a <a href="mailto:privacy@ic.eu.com">privacy@ic.eu.com</a>.</li>
   </ul>
 </section>
 
@@ -96,7 +110,7 @@
     <li><a href="#posizione">La posizione</a></li>
     <li><a href="#questionari">I questionari dei Comuni</a></li>
     <li><a href="#verifica">La verifica dell'identità</a></li>
-    <li><a href="#sito">Il sito ic.eu.com e i cookie</a></li>
+    <li><a href="#sito">I siti ic.eu.com, verifica.ioconto.xyz e i cookie</a></li>
     <li><a href="#destinatari">A chi arrivano i dati</a></li>
     <li><a href="#trasferimenti">Dati fuori dall'Unione europea</a></li>
     <li><a href="#conservazione">Per quanto tempo</a></li>
@@ -117,13 +131,15 @@ Per tutto il resto: <a href="mailto:info@ic.eu.com">info@ic.eu.com</a>.</p>
 <h2 id="ambito">2. A cosa si applica</h2>
 <p>Questa informativa (art. 13 del Regolamento UE 2016/679, «GDPR») riguarda:</p>
 <ul>
-  <li>l'app <b>Io Conto</b> per Android e iOS e il servizio che la fa funzionare (il nostro server, raggiunto all'indirizzo api.ioconto.xyz);</li>
-  <li>il sito <b>ic.eu.com</b>.</li>
+  <li>l'app <b>Io Conto</b> per Android e iOS e il servizio che la fa funzionare (il nostro server, raggiunto all'indirizzo <code>api.ioconto.xyz</code>);</li>
+  <li>il sito informativo <b>ic.eu.com</b>;</li>
+  <li>gli indirizzi web usati per i collegamenti ai questionari dei Comuni (<b>link.ioconto.xyz</b> e <b>verifica.ioconto.xyz</b>).</li>
 </ul>
-<p>Non riguarda i <b>questionari dei Comuni</b> («Ascolto civico») né la <b>verifica dell'identità</b> che li può accompagnare: per questi il
-titolare è il Comune, che ti dà la sua informativa nell'app prima della prima domanda; Io Conto li gestisce per suo conto (sezioni
-<a href="#questionari">7</a> e <a href="#verifica">8</a>). Non riguarda neppure i siti di altri ai quali l'app o il sito rimandano
-(per esempio Normattiva, la Gazzetta Ufficiale o il Parlamento europeo), che hanno le proprie regole.</p>
+<p>Per i <b>questionari dei Comuni</b> («Ascolto civico») e per la eventuale <b>verifica dell'identità</b> che li accompagna il
+titolare è il Comune che li propone: trovi la sua informativa breve prima della prima domanda e quella completa alla pagina dedicata
+(<a href="https://ic.eu.com/app/ascolto-civico/privacy">ic.eu.com/app/ascolto-civico/privacy</a>); Io Conto li gestisce per suo conto
+come responsabile del trattamento (sezioni <a href="#questionari">7</a>, <a href="#verifica">8</a> e <a href="#sito">9</a>). Questa informativa
+non riguarda i siti di terzi ai quali l'app o il sito rimandano (per esempio Normattiva, la Gazzetta Ufficiale o il Parlamento europeo), che hanno le proprie regole.</p>
 
 <h2 id="fonti">3. Io Conto non è un'app governativa</h2>
 <p>Io Conto è un progetto indipendente: non è un'app del Governo, del Parlamento, dell'Unione europea o di un'altra istituzione, e non
@@ -218,56 +234,76 @@ o con questionari brevi su un solo tema (per esempio un evento, la mensa, un can
 <ul>
   <li><b>il titolare è il Comune</b>; Io Conto gestisce il servizio per suo conto come <b>responsabile del trattamento</b> (art. 28 GDPR),
       con un accordo scritto che lo obbliga a usare i dati solo per il questionario;</li>
-  <li>prima della prima domanda l'app ti mostra in breve <b>l'informativa del Comune</b>; il testo completo te lo dà il Comune, e puoi
-      chiederlo anche a <a href="mailto:privacy@ic.eu.com">privacy@ic.eu.com</a>;</li>
-  <li>l'app ti propone i questionari del Comune che scegli o che ricava dalla tua posizione (<a href="#posizione">sezione 6</a>). Il Comune può
-      anche diffondere un <b>collegamento</b> o un codice QR (indirizzo <code>link.ioconto.xyz</code>) che apre il questionario nell'app: il
-      collegamento è firmato, così non si può falsificare, e le visite a quell'indirizzo sono registrate senza indirizzo IP né tipo di browser;</li>
+  <li>prima della prima domanda trovi in breve <b>l'informativa del Comune</b> e il collegamento alla versione completa
+      (<a href="https://ic.eu.com/app/ascolto-civico/privacy">ic.eu.com/app/ascolto-civico/privacy</a>), che puoi chiedere anche a
+      <a href="mailto:privacy@ic.eu.com">privacy@ic.eu.com</a>;</li>
+  <li>puoi rispondere <b>nell'app Io Conto</b> (scegliendo il Comune per nome, CAP o dalla tua posizione, oppure aprendo un collegamento o codice QR
+      del Comune su <code>link.ioconto.xyz/c/…</code>) oppure, se il Comune ha attivato questa modalità sul proprio collegamento, <b>direttamente
+      nel browser</b> su <code>verifica.ioconto.xyz</code> senza installare l'app;</li>
+  <li>i collegamenti del Comune sono protetti da firma crittografica così non si possono falsificare, e le visite a <code>link.ioconto.xyz</code>
+      sono registrate nei contatori del server senza indirizzo IP né tipo di browser;</li>
   <li>partecipare è facoltativo; non ti chiediamo nome o contatti, e non ci sono domande a risposta libera;</li>
-  <li>le risposte sono registrate con un codice cifrato al posto del codice dell'app e <b>non sono collegate ai tuoi voti</b> sui decreti.
-      Se interrompi un questionario, le risposte date fin lì sono conservate per farti riprendere e cancellate quando il questionario chiude;</li>
+  <li>le risposte sono registrate con un codice cifrato (HMAC) al posto del codice dell'app o dell'identificativo della sessione web (dati pseudonimi,
+      non anonimi) e <b>non sono collegate ai tuoi voti</b> sui decreti. Se interrompi un questionario, le risposte date fin lì restano sul server
+      (e, nella compilazione nel browser, anche in una bozza temporanea cancellata all'invio) per farti riprendere e per evitare invii doppi, e sono
+      cancellate quando il questionario chiude; al termine ricevi un codice di ricevuta;</li>
   <li>il Comune riceve <b>solo risultati complessivi</b>, mai le risposte di una persona; i gruppi con meno di 10 risposte non sono mostrati.
       Il personale del Comune li consulta con un account personale protetto da password e da un codice generato sul proprio telefono;</li>
-  <li>puoi cancellare le tue risposte dall'app: nel menu dell'app (la bandierina in alto a destra) › Privacy › «Privacy e risposte ai questionari» › «Cancella le mie risposte»,
-      oppure da «Privacy e risposte» dentro il questionario.</li>
+  <li>puoi cancellare le tue risposte dall'app: nel menu dell'app (la bandierina in alto a destra) › Privacy › «Privacy e risposte ai questionari» › «Cancella le mie risposte»
+      (che cancella risposte, questionari aperti ed eventuale verifica collegata dalla pagina del Comune), oppure da «Privacy e risposte» dentro il questionario;
+      se hai compilato direttamente nel browser, puoi scrivere al Comune o a <a href="mailto:privacy@ic.eu.com">privacy@ic.eu.com</a> indicando il codice di ricevuta (<a href="cancellazione">Cancellare i tuoi dati</a>).</li>
 </ul>
 
 <h2 id="verifica">8. La verifica dell'identità</h2>
-<p>Dal 20 novembre 2026 la verifica dell'identità è attiva. Serve ai Comuni per sapere che le risposte ai loro questionari arrivano da
-persone vere e maggiorenni, e da quale Comune. L'app ti propone di fotografare il <b>fronte</b> della carta d'identità elettronica, della
-patente o della tessera sanitaria, prima di un questionario che la chiede. La verifica è <b>facoltativa</b>: puoi rispondere anche senza, e
-la risposta è registrata come non verificata.</p>
+<p>Quando un Comune sceglie di attivare la verifica dell'identità su un proprio collegamento (<code>https://link.ioconto.xyz/c/…</code>), chiede di
+dimostrare che chi risponde è una persona reale e maggiorenne, e il Comune indicato sul documento. <b>Dalla versione 1.5.1 l'app Io Conto
+non chiede l'accesso alla fotocamera e non acquisisce, vede né invia documenti d'identità</b>: la verifica avviene interamente <b>fuori dall'app,
+nel browser del telefono</b> sulla pagina sicura <code>https://verifica.ioconto.xyz</code>.</p>
+<p>Nell'app puoi comunque rispondere senza verifica ai questionari aperti a tutti. La verifica sul collegamento del Comune funziona così:</p>
 <ul>
-  <li>La foto è inviata cifrata al nostro server, letta in memoria da un programma isolato (senza accesso alla rete e senza poter scrivere sul
-      disco) e <b>cancellata in pochi secondi</b>. Non è salvata né sul server né sul telefono, e <b>nessuno la guarda</b>. Il viso sul documento
-      <b>non viene analizzato</b>.</li>
-  <li>Come tutte le richieste dell'app, la foto attraversa la rete di Cloudflare (<a href="#destinatari">sezione 10</a>): lì il collegamento
+  <li>aprendolo dal telefono accedi a <code>verifica.ioconto.xyz</code> (se lo apri da un computer con verifica attiva, la pagina mostra un codice QR
+      da inquadrare con il telefono), dove puoi fotografare il <b>fronte</b> della carta d'identità elettronica, della patente o della tessera sanitaria;</li>
+  <li>la foto è inviata cifrata (HTTPS) al nostro server, letta in memoria da un programma isolato (senza accesso alla rete e senza poter scrivere sul
+      disco) e <b>sovrascritta e cancellata in pochi secondi</b>. Non è salvata né sul server né sul telefono, e <b>nessuno la guarda</b>.
+      <b>Il viso sul documento non viene analizzato.</b></li>
+  <li>Come tutte le richieste verso i nostri server, la foto attraversa la rete di Cloudflare (<a href="#destinatari">sezione 10</a>): lì il collegamento
       cifrato viene aperto e subito cifrato di nuovo verso il nostro server.</li>
   <li>Il server controlla che il documento sia di un tipo accettato, non scaduto e di una persona maggiorenne, e trova il Comune stampato: il Comune che
-      ha rilasciato la carta d'identità oppure, per patente e tessera sanitaria, il luogo di nascita, che ti chiediamo di confermare. Se hai
-      dato la posizione, il server la confronta con quel Comune (stesso Comune o stessa regione) e <b>non la conserva</b>.</li>
-  <li>Del documento <b>non conserviamo nulla</b>: né foto, né nome, né codice fiscale, né numero, né date, né indirizzo. Conserviamo l'esito
+      ha rilasciato la carta d'identità oppure, per patente e tessera sanitaria, il luogo di nascita, che ti chiediamo di confermare. Se nell'app
+      hai dato la posizione, il server la confronta con quel Comune (stesso Comune o stessa regione) e <b>non la conserva</b>.</li>
+  <li>Del documento <b>non conserviamo nulla</b>: né foto, né nome, né codice fiscale, né numero, né date, né indirizzo. Conserviamo soltanto l'esito
       («verificato»), il tipo di documento, il Comune e come è stato stabilito (in forma cifrata con chiave segreta), il risultato del confronto
-      con la posizione e un codice ricavato con chiave segreta da una parte del codice fiscale, che serve solo a impedire che la stessa persona
-      verifichi più telefoni e non permette di risalire al codice. Ogni risposta a un questionario registra solo se chi l'ha data era verificato.</li>
-  <li>Per limitare gli abusi contiamo i tentativi di ogni installazione dell'app: al massimo 5 foto in un'ora; il conteggio è cancellato dopo un'ora.</li>
-  <li>La verifica dura <b>12 mesi</b>, poi è cancellata; puoi cancellarla prima dall'app: nel menu dell'app (la bandierina in alto a destra) › Privacy › «Privacy e risposte ai questionari»
-      › «Cancella la verifica» (la stessa voce è in «Privacy e risposte» dentro il questionario).</li>
-  <li><b>Se cambi o perdi il telefono</b>, la verifica resta sul vecchio e il documento risulta «già usato» sul nuovo. Cancellala dal
-      vecchio telefono, se lo hai ancora; altrimenti scrivici: dopo averti identificato (di persona con il documento, oppure con una PEC
-      con la copia del documento) la cancelliamo usando il tuo codice fiscale, che non conserviamo, e la copia del documento la cancelliamo
-      appena verificata la tua identità. Poi puoi verificare il nuovo telefono.</li>
-  <li>È un controllo automatico che non ha effetti giuridici: se non riesce puoi rispondere comunque, e puoi chiederci di riesaminarlo
+      con la posizione e un codice ricavato con chiave segreta da una parte del codice fiscale, che serve solo a impedire che lo stesso documento
+      verifichi più telefoni o invii più volte lo stesso questionario nel browser e non permette di risalire al codice fiscale. Ogni risposta a un
+      questionario registra solo se chi l'ha data era verificato.</li>
+  <li><b>Collegamento con l'app o con il browser:</b> se prosegui nell'app, <code>verifica.ioconto.xyz</code> genera un gettone pseudonimo monouso (<code>verificationUuid</code>,
+      valido 15 minuti) nel collegamento che riapre Io Conto: l'app trasmette al server solo quel gettone (mai il documento) per associare l'esito
+      alle risposte del dispositivo. Se il Comune ha attivato la compilazione diretta nel browser, prosegui subito su <code>verifica.ioconto.xyz</code>
+      con un codice pseudonimo derivato con chiave segreta dall'impronta della persona, così da consentire una sola compilazione per persona su quel
+      questionario senza bloccare l'app per altre rilevazioni.</li>
+  <li>Per evitare di dover rifotografare il documento su questionari diversi dallo stesso browser del telefono, salviamo un cookie tecnico firmato
+      (<code>ic_vp</code>, <a href="#sito">sezione 9</a>) che consente di proseguire con un tocco e che puoi eliminare in qualsiasi momento toccando
+      <b>«Usa un altro documento»</b> nella pagina di verifica. Per limitare gli abusi contiamo i tentativi (al massimo 5 foto in un'ora; il conteggio
+      è cancellato dopo un'ora).</li>
+  <li>La verifica dura <b>12 mesi</b>, poi è cancellata. Puoi cancellare in qualsiasi momento dall'app le risposte e l'eventuale verifica collegata
+      dalla pagina del Comune andando nel menu dell'app (la bandierina in alto a destra) › Privacy › «Privacy e risposte ai questionari» ›
+      <b>«Cancella le mie risposte»</b> (o da «Privacy e risposte» dentro il questionario, oppure con <b>«Cancella profilo e voti»</b>); nella pagina
+      <code>verifica.ioconto.xyz</code> puoi rimuovere il pass salvato nel browser toccando <b>«Usa un altro documento»</b>.</li>
+  <li><b>Se cambi o perdi il telefono</b>, la verifica collegata all'app sul vecchio dispositivo resta associata al documento finché non scade, e sul
+      nuovo telefono può risultare «già usato». Se hai ancora il vecchio telefono, aprilo e usa «Privacy e risposte ai questionari» › «Cancella le mie risposte»;
+      altrimenti scrivi a <a href="mailto:privacy@ic.eu.com">privacy@ic.eu.com</a>: dopo averti identificato (di persona con il documento, oppure con una PEC
+      con la copia del documento) la cancelliamo usando il tuo codice fiscale, che non conserviamo, e cancelliamo la copia del documento appena verificata la tua identità.</li>
+  <li>È un controllo automatico che non ha effetti giuridici: se non riesce puoi rispondere comunque ai questionari aperti nell'app, e puoi chiederci di riesaminarlo
       scrivendo a <a href="mailto:privacy@ic.eu.com">privacy@ic.eu.com</a>.</li>
   <li>Per le verifiche fatte per il questionario di un Comune il titolare è quel Comune; Io Conto la gestisce per suo conto. I dettagli sono
-      nella sua informativa.</li>
+      nella sua informativa (<a href="https://ic.eu.com/app/ascolto-civico/privacy">ic.eu.com/app/ascolto-civico/privacy</a>).</li>
 </ul>
 
-<h2 id="sito">9. Il sito ic.eu.com e i cookie</h2>
-<p>Il sito è ospitato da GitHub Pages (GitHub, Inc.) e raggiunto attraverso la rete di Cloudflare, Inc., che per farlo funzionare e
+<h2 id="sito">9. I siti ic.eu.com, verifica.ioconto.xyz e i cookie</h2>
+<p>Il sito informativo <b>ic.eu.com</b> è ospitato da GitHub Pages (GitHub, Inc.) e raggiunto attraverso la rete di Cloudflare, Inc., che per farlo funzionare e
 proteggerlo trattano l'indirizzo IP e i dati tecnici della connessione. Il sito non carica caratteri
 tipografici, immagini o altri contenuti da servizi esterni: prima del tuo consenso non parte nessuna richiesta verso terzi.</p>
-<p><b>L'app Io Conto non usa cookie né strumenti di tracciamento pubblicitario.</b> Il sito usa:</p>
+<p><b>L'app Io Conto non usa cookie né strumenti di tracciamento pubblicitario.</b> Su <b>ic.eu.com</b> usiamo:</p>
 <div class="table"><table>
   <thead><tr><th>Strumento</th><th>Di chi</th><th>A cosa serve</th><th>Quando</th><th>Durata</th></tr></thead>
   <tbody>
@@ -277,11 +313,39 @@ tipografici, immagini o altri contenuti da servizi esterni: prima del tuo consen
     <tr><td>Meta Pixel</td><td>Meta Platforms Ireland Ltd</td><td>misurare e migliorare le nostre campagne su Facebook e Instagram</td><td>solo se accetti</td><td>fino a 90 giorni (cookie <code>_fbp</code>)</td></tr>
   </tbody>
 </table></div>
-<p>Al primo accesso un avviso ti chiede se accetti gli strumenti di misura e pubblicità; «Rifiuta» è facile quanto «Accetta», e chiudere
+<p>Al primo accesso a <code>ic.eu.com</code> un avviso ti chiede se accetti gli strumenti di misura e pubblicità; «Rifiuta» è facile quanto «Accetta», e chiudere
 l'avviso equivale a rifiutare. Puoi cambiare idea quando vuoi dal link «Preferenze cookie» in fondo al sito. Base giuridica: il tuo consenso
 (art. 122 Codice privacy e art. 6.1.a GDPR). Per i dati raccolti con il Meta Pixel, Io Conto e Meta sono contitolari della sola raccolta e
 trasmissione; ciò che Meta e Google fanno poi con i dati è descritto nelle loro informative
 (<a href="https://www.facebook.com/privacy/policy">Meta</a>, <a href="https://policies.google.com/privacy">Google</a>).</p>
+
+<h3>Il portale web <code>verifica.ioconto.xyz</code> e <code>link.ioconto.xyz</code> (soli cookie tecnici)</h3>
+<p>Le pagine di verifica dell'identità e di compilazione diretta dei questionari su <b><code>verifica.ioconto.xyz</code></b> (raggiunte dai collegamenti
+<code>link.ioconto.xyz/c/…</code>) sono servite dai nostri server in Germania senza alcuno strumento di tracciamento, profilazione o analisi statistica
+di terze parti (nessun font, script o immagine esterna; protezione anti-alterazione <code>no-transform</code>). Usano esclusivamente <b>cookie tecnici
+strettamente necessari</b> al funzionamento sicuro del servizio e alla compilazione (art. 122, comma 1, del Codice privacy), che non richiedono
+banner né consenso preventivo:</p>
+<div class="table"><table>
+  <thead><tr><th>Nome / archivio</th><th>Tipo e sicurezza</th><th>A cosa serve (finalità)</th><th>Quando</th><th>Durata</th></tr></thead>
+  <tbody>
+    <tr><td><code>ic_vs</code></td><td>Cookie tecnico firmato (<code>HttpOnly</code>, <code>Secure</code>, <code>SameSite=Strict</code>, percorso <code>/v</code>)</td>
+        <td>dimostrare che la sessione aperta dal collegamento del Comune (<code>?k=</code>) è attiva e proteggere le azioni contro invii falsificati (anti-CSRF)</td>
+        <td>sempre all'apertura di <code>verifica.ioconto.xyz/v/…</code></td>
+        <td><b>15 minuti</b> (collegamento per l'app) o <b>2 ore</b> (compilazione nel browser)</td></tr>
+    <tr><td><code>ic_vp</code></td><td>Cookie tecnico firmato (<code>HttpOnly</code>, <code>Secure</code>, <code>SameSite=Lax</code>, percorso <code>/v</code>)</td>
+        <td>ricordare su quel browser che hai già superato la verifica del documento (contiene solo codice cifrato della persona, tipo di documento, Comune cifrato e scadenza) così da non dover rifotografare la tessera e consentire il questionario verificato nel browser</td>
+        <td>solo dopo una verifica positiva del documento</td>
+        <td><b>fino a 12 mesi</b> (pari alla scadenza della verifica; <b>7 giorni</b> nei questionari di prova), o cancellato subito con «Usa un altro documento»</td></tr>
+    <tr><td><code>ic_vr</code></td><td>Cookie tecnico firmato (<code>HttpOnly</code>, <code>Secure</code>, <code>SameSite=Strict</code>, percorso <code>/v</code>)</td>
+        <td>identificare la sessione del browser con un codice casuale firmato per riprendere un questionario interrotto ed evitare invii doppi sullo stesso browser</td>
+        <td>solo nei questionari nel browser <b>senza</b> verifica del documento</td>
+        <td><b>90 giorni</b></td></tr>
+    <tr><td>Bozza temporanea (<code>localStorage</code>)</td><td>Memoria locale del browser (solo su questo dispositivo)</td>
+        <td>conservare localmente le risposte già segnate (chiave <code>ioconto:web:…</code>) insieme al salvataggio sul server per non perderle se cade la rete</td>
+        <td>solo durante la compilazione nel browser</td>
+        <td>cancellata automaticamente all'invio del questionario (o svuotando i dati del sito nel browser)</td></tr>
+  </tbody>
+</table></div>
 
 <h2 id="destinatari">10. A chi arrivano i dati</h2>
 <p>I dati sono trattati da persone autorizzate da Io Conto e tenute alla riservatezza, e dai fornitori qui sotto, ciascuno solo per il
@@ -327,9 +391,10 @@ scrivendo a <a href="mailto:privacy@ic.eu.com">privacy@ic.eu.com</a>.</p>
     <tr><td>Risposte parziali di un questionario interrotto</td><td>fino alla chiusura del questionario</td></tr>
     <tr><td>Questionari aperti e non inviati (servono a contare quanti li completano)</td><td>90 giorni dalla chiusura del questionario</td></tr>
     <tr><td>Esito della verifica dell'identità</td><td>12 mesi; la foto non è mai conservata</td></tr>
-    <tr><td>Tentativi di verifica di un'installazione</td><td>un'ora</td></tr>
+    <tr><td>Concessione temporanea di verifica per aprire l'app (<code>verificationUuid</code>)</td><td>15 minuti (monouso alla prima apertura nell'app)</td></tr>
+    <tr><td>Tentativi di verifica</td><td>un'ora</td></tr>
     <tr><td>Email e richieste sui diritti</td><td>il tempo di gestirle, poi fino a 24 mesi per poter dimostrare come le abbiamo gestite</td></tr>
-    <tr><td>Strumenti del sito</td><td>vedi la tabella della <a href="#sito">sezione 9</a></td></tr>
+    <tr><td>Strumenti di <code>ic.eu.com</code> e cookie tecnici di <code>verifica.ioconto.xyz</code></td><td>vedi le tabelle della <a href="#sito">sezione 9</a> (<code>ic_vs</code> 15 minuti o 2 ore, <code>ic_vp</code> fino a 12 mesi, <code>ic_vr</code> 90 giorni)</td></tr>
   </tbody>
 </table></div>
 <p>Disinstallare l'app non cancella i dati sul server, e reinstallandola il telefono può ritrovare lo stesso codice (su iPhone resta nel
@@ -357,15 +422,16 @@ scriverci a <a href="mailto:privacy@ic.eu.com">privacy@ic.eu.com</a>.</p>
 la <b>portabilità</b> dei dati che ci hai dato, di <b>opporti</b> ai trattamenti basati sul legittimo interesse e di <b>revocare il consenso</b>
 in ogni momento, senza che ciò tocchi quanto fatto prima della revoca (artt. 7 e 15-22 GDPR).</p>
 <ul>
-  <li><b>Dall'app</b> (dalla versione 1.5.0): nel menu dell'app (la bandierina in alto a destra) › Privacy › «Cancella profilo e voti» cancelli profilo e voti, e prima anche le risposte
-      ai questionari e la verifica; nel menu dell'app (la bandierina in alto a destra) › Privacy › «Privacy e risposte ai questionari» › «Cancella le mie risposte» (risposte, questionari
-      aperti e verifica) o «Cancella la verifica»; i permessi di posizione e ID dispositivo dalle impostazioni del telefono.</li>
-  <li><b>Senza l'app</b>, anche dopo averla disinstallata: la pagina <a href="cancellazione">Cancellare i tuoi dati</a> spiega come
+  <li><b>Dall'app</b> (dalla versione 1.5.1): nel menu dell'app (la bandierina in alto a destra) › Privacy › «Cancella profilo e voti» cancelli profilo e voti, e prima anche le risposte
+      ai questionari e l'eventuale verifica collegata; nel menu dell'app (la bandierina in alto a destra) › Privacy › «Privacy e risposte ai questionari» › «Cancella le mie risposte»
+      (oppure «Privacy e risposte» dentro il questionario › «Cancella le mie risposte») cancelli risposte, questionari aperti e l'eventuale esito della verifica fatta dalla pagina del Comune;
+      i permessi di posizione dalle impostazioni del telefono.</li>
+  <li><b>Dal browser</b> (<code>verifica.ioconto.xyz</code>): nella pagina di verifica già completata è disponibile il pulsante <b>«Usa un altro documento»</b> per rimuovere il pass <code>ic_vp</code> dal browser del telefono.</li>
+  <li><b>Senza l'app</b>, anche dopo averla disinstallata o aver compilato direttamente nel browser: la pagina <a href="cancellazione">Cancellare i tuoi dati</a> spiega come
       chiederlo via email, cosa viene cancellato, cosa resta e per quanto.</li>
-  <li><b>Per tutto il resto</b> (per esempio vedere i tuoi dati, o cancellarli da una versione dell'app che non lo prevede): scrivi a
+  <li><b>Per tutto il resto</b> (per esempio vedere i tuoi dati, o cancellarli dopo una compilazione nel browser o da una versione dell'app che non lo prevede): scrivi a
       <a href="mailto:privacy@ic.eu.com">privacy@ic.eu.com</a>. Poiché non conosciamo il tuo nome, i tuoi dati si trovano solo tramite il codice
-      dell'app: indica nel messaggio il <b>codice per l'assistenza</b> che trovi nel menu dell'app (la bandierina in alto a destra) › Privacy (nelle versioni meno recenti, il
-      codice dell'app, se l'app te lo mostra). Il codice per l'assistenza non permette a nessuno di vedere o cancellare i tuoi dati: serve
+      dell'app o la ricevuta del questionario: indica nel messaggio il <b>codice per l'assistenza</b> che trovi nel menu dell'app (la bandierina in alto a destra) › Privacy oppure il <b>codice di ricevuta</b> mostrato al termine del questionario nel browser. Il codice per l'assistenza non permette a nessuno di vedere o cancellare i tuoi dati: serve
       solo a noi per trovarli. Se non lo trovi, scrivici comunque e ti diremo come procedere. Senza codice potremmo non riuscire a trovare i
       tuoi dati (art. 11 GDPR).</li>
   <li>Rispondiamo entro un mese (prorogabile di due mesi nei casi complessi, e te lo diciamo). È gratuito.</li>
@@ -399,8 +465,8 @@ alto. Se un cambiamento riguarda in modo importante i tuoi dati, ad esempio un n
 che si applichi e, quando serve, ti chiediamo di nuovo il consenso.</p>
 
 <footer>
-  <p>Io Conto · <a href="mailto:privacy@ic.eu.com">privacy@ic.eu.com</a> · <a href="https://ic.eu.com">ic.eu.com</a><br>
-  Versione 2.4, 26 novembre 2026. Sostituisce la versione 2.3 dello stesso giorno. Precisazione del 27 novembre 2026: tra le fonti è nominata anche la Gazzetta Ufficiale.<br>
+  <p>Io Conto · <a href="mailto:privacy@ic.eu.com">privacy@ic.eu.com</a> · <a href="https://ic.eu.com">ic.eu.com</a> · <a href="termini">Termini di servizio</a> · <a href="cancellazione">Cancellazione dati</a> · <a href="assistenza">Assistenza</a><br>
+  Versione 2.5, 8 dicembre 2026. Sostituisce la versione 2.4 del 26 novembre 2026.<br>
   Lorenzo Cataldi, impresa individuale, Via per la Stazione di Aquino 72, 03030 Castrocielo (FR), partita IVA 03307760607.</p>
 </footer>
 </main>

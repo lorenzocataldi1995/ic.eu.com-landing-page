@@ -1,7 +1,7 @@
 <!doctype html>
 <!--
-  Informativa privacy «Ascolto civico» (Comune di Colle San Magno, ISTAT 060029), versione 1.2 del 26 novembre 2026.
-  Testo: stack/comuni-ioconto-app/docs/legal/INFORMATIVA_ASCOLTO_CIVICO.md, verificato sul server ioconto-app/server 1.11.0 e sull'app 1.5.0.
+  Informativa privacy «Ascolto civico» (Comune di Colle San Magno, ISTAT 060029), versione 1.4 del 8 dicembre 2026.
+  Testo: stack/comuni-ioconto-app/docs/legal/INFORMATIVA_ASCOLTO_CIVICO.md, verificato sul server ioconto-app/server 1.15.5 e app 1.5.1.
   Dati del Comune: IndicePA (dati aperti). Generata da stack/comuni-ioconto-app/docs/legal/notices/build.py: non modificare a mano una sola pagina.
 -->
 <html lang="it">
@@ -51,7 +51,7 @@
 <header class="top"><div class="in">
   <a class="home" href="https://ic.eu.com"><img src="/icon.svg" alt="">Io Conto</a>
   <h1>Ascolto civico · Comune di Colle San Magno</h1>
-  <p>Informativa privacy dei questionari del Comune di Colle San Magno (FR) · in vigore dal 26 novembre 2026</p>
+  <p>Informativa privacy dei questionari del Comune di Colle San Magno (FR) · in vigore dal 8 dicembre 2026</p>
 </div></header>
 
 <main>
@@ -60,12 +60,14 @@
   <ul>
     <li><b>Titolare è il Comune di Colle San Magno</b>; Io Conto gestisce il servizio per suo conto.</li>
     <li>Partecipare è <b>facoltativo</b>. Non ti chiediamo nome, contatti né testi liberi: solo risposte a domande chiuse.</li>
-    <li>Le risposte sono registrate con un <b>codice cifrato</b> al posto del codice dell'app (dati pseudonimi, non anonimi) e
+    <li>Le risposte sono registrate con un <b>codice cifrato</b> al posto dell'identificativo del dispositivo o del browser (dati pseudonimi, non anonimi) e
         <b>non sono collegate ai tuoi voti</b> sui decreti.</li>
     <li>Il Comune di Colle San Magno riceve <b>solo risultati complessivi</b>, mai le risposte di una persona; i gruppi con meno di 10 risposte non sono mostrati.</li>
     <li>Le risposte sono conservate <b>24 mesi</b> dalla chiusura del questionario, poi restano solo i risultati complessivi.</li>
-    <li>Puoi <b>cancellare le tue risposte dall'app</b>: nel menu dell'app (la bandierina in alto a destra) › Privacy › «Privacy e risposte ai questionari» › «Cancella le mie risposte»,
-        oppure da «Privacy e risposte» dentro il questionario.</li>
+    <li>Puoi <b>cancellare le tue risposte</b> dall'app (menu › Privacy › «Privacy e risposte ai questionari» › «Cancella le mie risposte»,
+        oppure «Privacy e risposte» nel questionario: cancella anche l'eventuale verifica collegata dalla pagina del Comune), dal browser
+        («Usa un altro documento» su <code>verifica.ioconto.xyz</code> per rimuovere il pass locale) o chiedendolo al Comune o a
+        <a href="mailto:privacy@ic.eu.com">privacy@ic.eu.com</a> se hai compilato dal browser.</li>
   </ul>
 </section>
 
@@ -80,13 +82,13 @@ recapiti indicati sul sito istituzionale del Comune.</p>
 <a href="mailto:privacy@ic.eu.com">privacy@ic.eu.com</a>.</p>
 
 <h2 id="questionari">2. Quali questionari</h2>
-<p>Al 26 novembre 2026 il Comune di Colle San Magno ha aperti questi questionari:</p>
+<p>Al 8 dicembre 2026 il Comune di Colle San Magno ha aperti questi questionari:</p>
 <ul>
   <li>«La raccolta differenziata»: dal 20 novembre 2026 al 31 gennaio 2027 compreso;</li>
   <li>«Strade e spostamenti»: dal 20 novembre 2026 al 31 gennaio 2027 compreso.</li>
 </ul>
 <p>Li trovi nell'app Io Conto, nella sezione dei questionari, scegliendo il Comune di Colle San Magno o, se lo consenti, dalla tua posizione.
-Il Comune può anche diffondere un <b>collegamento</b> o un codice QR (indirizzo <code>link.ioconto.xyz</code>) che li apre nell'app.
+Il Comune può anche diffondere un <b>collegamento</b> o un codice QR (indirizzo <code>link.ioconto.xyz</code>) che guida alla verifica nel browser e apre il questionario nell'app o direttamente nel browser.
 Questa informativa vale anche per i questionari che il Comune aprirà in seguito con Io Conto.</p>
 
 <h2 id="base">3. Perché e su quale base</h2>
@@ -103,78 +105,118 @@ della soddisfazione degli utenti dei servizi (art. 7 del d.lgs. 82/2005).</p>
       collegamento o da un codice QR, il Comune del collegamento;</li>
   <li>data, ora e durata della compilazione, versione del questionario;</li>
   <li>se hai fatto la verifica dell'identità (<a href="#verifica">sezione 6</a>), solo se chi ha risposto era verificato;</li>
-  <li>al posto del codice dell'app, un <b>codice cifrato</b> (HMAC) che serve solo a evitare risposte doppie, a farti riprendere un
+  <li>al posto dell'identificativo dell'app o della sessione web, un <b>codice cifrato</b> (HMAC) che serve solo a evitare risposte doppie, a farti riprendere un
       questionario interrotto e a trovare le tue risposte se chiedi di cancellarle.</li>
 </ul>
 <p>Non ti chiediamo nome, email, telefono o altri dati di contatto. Le risposte sono <b>dati pseudonimi</b>: non contengono il tuo nome, ma
-con il codice si possono ricollegare all'installazione dell'app che le ha inviate.</p>
+con il codice si possono ricollegare all'installazione dell'app o alla sessione web che le ha inviate.</p>
 
 <h2 id="posizione">5. La posizione</h2>
 <p>È facoltativa e la chiede il telefono. Se la concedi, viene usata una sola volta per proporti il Comune, confrontandola con i confini
 comunali ISTAT sul server di Io Conto, senza servizi esterni. <b>Le coordinate non vengono salvate.</b> In alternativa puoi cercare il
 Comune per nome o CAP.</p>
 
-<h2 id="verifica">6. La verifica dell'identità (se l'app te la propone)</h2>
-<p>Prima di un questionario l'app può proporti di verificare che sei un cittadino del Comune, fotografando il <b>fronte</b> della carta
-d'identità elettronica, della patente o della tessera sanitaria. È <b>facoltativa</b>: senza, puoi rispondere comunque.</p>
+<h2 id="verifica">6. La verifica dell'identità (se il Comune la attiva sul collegamento)</h2>
+<p>Prima di un questionario il collegamento del Comune (<code>https://link.ioconto.xyz/c/…</code> → <code>https://verifica.ioconto.xyz</code>) può proporti
+nel browser del telefono di verificare che sei un cittadino maggiorenne del Comune, fotografando il <b>fronte</b> della carta
+d'identità elettronica, della patente o della tessera sanitaria (se il collegamento è aperto da un computer, mostra un codice QR da inquadrare
+con il telefono). <b>L'app Io Conto (dalla versione 1.5.1) non chiede il permesso fotocamera e non acquisisce, vede né invia alcun documento</b>:
+se prosegui nell'app, riceve dalla pagina web solo un gettone pseudonimo monouso (<code>verificationUuid</code>, valido 15 minuti) che attesta
+l'avvenuta verifica; se il Comune ha attivato la compilazione diretta nel browser, prosegui invece direttamente su <code>verifica.ioconto.xyz</code>
+senza installare l'app. La verifica è <b>facoltativa</b>: nell'app puoi comunque rispondere senza verifica ai questionari aperti a tutti.</p>
 <ul>
-  <li>La foto è inviata cifrata al server di Io Conto, letta in memoria da un programma isolato che controlla il documento (tipo accettato, non
+  <li>La foto è inviata cifrata (HTTPS) al server di Io Conto, letta in memoria da un programma isolato che controlla il documento (tipo accettato, non
       scaduto, persona maggiorenne) e trova il Comune stampato (il Comune che ha rilasciato la carta d'identità; per patente e tessera
-      sanitaria il luogo di nascita, che ti chiediamo di confermare), e poi <b>cancellata entro pochi secondi</b>: non viene salvata, né
-      sul server né sul telefono, e nessuno la guarda. Il viso sul documento non viene analizzato.</li>
+      sanitaria il luogo di nascita, che ti chiediamo di confermare), e poi <b>sovrascritta e cancellata entro pochi secondi</b>: non viene salvata, né
+      sul server né sul telefono, e nessuno la guarda. <b>Il viso sul documento non viene analizzato.</b></li>
   <li>Si conservano soltanto: l'esito della verifica, il tipo di documento, il Comune e come è stato stabilito (in forma cifrata con chiave
-      segreta), il confronto con la posizione (stesso Comune o stessa regione), il numero di tentativi dell'ultima ora (per limitare gli
-      abusi; cancellato dopo un'ora) e un codice ricavato con chiave segreta da una parte del codice fiscale, che serve solo a impedire che
-      lo stesso documento verifichi più telefoni e non permette di risalire al codice.</li>
+      segreta), il confronto con la posizione (stesso Comune o stessa regione), il numero di tentativi dell'ultima ora (al massimo 5 foto in un'ora;
+      cancellato dopo un'ora) e un codice ricavato con chiave segreta da una parte del codice fiscale, che serve solo a impedire che
+      lo stesso documento verifichi più telefoni o invii più volte lo stesso questionario nel browser e non permette di risalire al
+      codice fiscale.</li>
   <li>Non si conservano nome, codice fiscale, numero o date del documento, né indirizzo.</li>
-  <li><b>Se cambi o perdi il telefono</b>, il documento risulta «già usato» sul nuovo finché la verifica resta sul vecchio. Cancellala dal
-      vecchio telefono, se lo hai ancora; altrimenti scrivi a <a href="mailto:privacy@ic.eu.com">privacy@ic.eu.com</a>: dopo averti
+  <li>Se hai già verificato il documento sullo stesso browser del telefono, un cookie tecnico firmato (<code>ic_vp</code>, <a href="#cookie">sezione 7</a>)
+      ti permette di proseguire con un solo tocco senza rifotografare la tessera; puoi rimuoverlo in qualsiasi momento con il pulsante
+      <b>«Usa un altro documento»</b>.</li>
+  <li><b>Se cambi o perdi il telefono</b>, la verifica collegata all'app resta associata al vecchio dispositivo finché non scade e il documento può
+      risultare «già usato» sul nuovo. Se hai ancora il vecchio telefono, cancellala lì con «Privacy e risposte ai questionari» › «Cancella le mie risposte»;
+      altrimenti scrivi a <a href="mailto:privacy@ic.eu.com">privacy@ic.eu.com</a>: dopo averti
       identificato (di persona con il documento, oppure con una PEC con la copia del documento) Io Conto la cancella usando il tuo codice
       fiscale, che non conserva, e cancella la copia del documento appena verificata la tua identità.</li>
-  <li>Base giuridica: la stessa della <a href="#base">sezione 3</a>. Durata: 12 mesi (<a href="#durata">sezione 9</a>).</li>
+  <li>Base giuridica: la stessa della <a href="#base">sezione 3</a>. Durata: 12 mesi (<a href="#durata">sezione 10</a>).</li>
 </ul>
 
-<h2 id="destinatari">7. Chi vede i dati</h2>
+<h2 id="cookie">7. Cookie tecnici e compilazione nel browser (<code>verifica.ioconto.xyz</code>)</h2>
+<p>Le pagine di verifica dell'identità e di compilazione diretta dei questionari su <code>verifica.ioconto.xyz</code> (raggiunte da
+<code>link.ioconto.xyz/c/…</code>) non caricano font, script o immagini di terze parti e <b>non usano cookie pubblicitari né strumenti di tracciamento</b>
+(protezione anti-alterazione <code>no-transform</code>). Utilizzano esclusivamente <b>cookie tecnici strettamente necessari</b> al funzionamento
+sicuro e alla compilazione del questionario (art. 122, comma 1, d.lgs. 196/2003), che non richiedono banner di consenso:</p>
+<div class="table"><table>
+  <thead><tr><th>Nome / archivio</th><th>Tipo e sicurezza</th><th>Finalità</th><th>Durata</th></tr></thead>
+  <tbody>
+    <tr><td><code>ic_vs</code></td><td>Cookie tecnico firmato (<code>HttpOnly</code>, <code>Secure</code>, <code>SameSite=Strict</code>, percorso <code>/v</code>)</td>
+        <td>mantenere la sessione sbloccata dal collegamento del Comune (<code>?k=</code>) e proteggere le richieste contro invii falsificati (anti-CSRF)</td>
+        <td><b>15 minuti</b> (collegamento per l'app) o <b>2 ore</b> (compilazione nel browser)</td></tr>
+    <tr><td><code>ic_vp</code></td><td>Cookie tecnico firmato (<code>HttpOnly</code>, <code>Secure</code>, <code>SameSite=Lax</code>, percorso <code>/v</code>)</td>
+        <td>evitare di rifotografare il documento su questionari diversi dallo stesso browser (contiene solo codice cifrato della persona, tipo documento, Comune cifrato e scadenza) e consentire il questionario verificato nel browser</td>
+        <td><b>fino a 12 mesi</b> (pari alla scadenza della verifica; <b>7 giorni</b> nei questionari di prova), o cancellato subito con «Usa un altro documento»</td></tr>
+    <tr><td><code>ic_vr</code></td><td>Cookie tecnico firmato (<code>HttpOnly</code>, <code>Secure</code>, <code>SameSite=Strict</code>, percorso <code>/v</code>)</td>
+        <td>identificare la sessione del browser con un codice casuale firmato per riprendere un questionario interrotto ed evitare invii doppi sullo stesso browser (usato solo nei questionari nel browser <b>senza</b> verifica del documento)</td>
+        <td><b>90 giorni</b></td></tr>
+    <tr><td>Bozza locale (<code>localStorage</code>)</td><td>Memoria del browser sul dispositivo</td>
+        <td>conservare temporaneamente le risposte già segnate (chiave <code>ioconto:web:…</code>) insieme al salvataggio sul server per non perderle se cade la connessione</td>
+        <td>solo durante la compilazione nel browser; cancellata automaticamente all'invio</td></tr>
+  </tbody>
+</table></div>
+<p>Quando il questionario si compila direttamente nel browser, le risposte parziali vengono salvate sul server sotto il codice pseudonimo
+<code>respondent_key</code> mano a mano che procedi; in modalità verificata questo codice è ricavato con chiave segreta dall'impronta del
+documento così da impedire invii doppi sullo stesso questionario da finestre o dispositivi diversi, lasciando comunque libera l'eventuale
+installazione dell'app per altri questionari.</p>
+
+<h2 id="destinatari">8. Chi vede i dati</h2>
 <p>Il Comune di Colle San Magno riceve <b>solo risultati complessivi</b>: percentuali e medie, mai le risposte di una singola persona. Sotto le 10 risposte
 non c'è nessun risultato, e i gruppi (per esempio una fascia d'età o una zona) con meno di 10 risposte non vengono mai mostrati.
 Le risposte sono trattate dal personale autorizzato di Io Conto per gestire il servizio. Non sono vendute né usate per pubblicità,
 profilazione o decisioni automatizzate, e <b>non sono collegate ai voti</b> espressi nell'app.</p>
 
-<h2 id="dove">8. Dove</h2>
+<h2 id="dove">9. Dove</h2>
 <p>Su server nell'Unione europea (Hetzner Online GmbH, Germania). Il traffico verso il server passa dalla rete di Cloudflare, Inc., che
 può trattare dati tecnici di connessione anche fuori dall'UE, con le garanzie previste dal GDPR (EU-US Data Privacy Framework e clausole
 contrattuali tipo).</p>
 
-<h2 id="durata">9. Per quanto tempo</h2>
+<h2 id="durata">10. Per quanto tempo</h2>
 <ul>
   <li><b>risposte</b>: 24 mesi dalla chiusura del questionario, poi sono cancellate e restano solo i risultati complessivi, anonimi;</li>
   <li><b>questionario interrotto</b>: le risposte date fin lì restano sul server per poterlo riprendere e sono cancellate quando il questionario
-      chiude; la partecipazione non inviata è cancellata 90 giorni dopo la chiusura, quella inviata insieme alle risposte;</li>
+      chiude (la bozza locale nel browser è cancellata subito all'invio); la partecipazione non inviata è cancellata 90 giorni dopo la chiusura, quella inviata insieme alle risposte;</li>
   <li><b>questionari di prova</b>: le risposte a un questionario di prova, che si apre solo da un collegamento riservato (per esempio per la
       revisione dell'app da parte di Apple e Google, o per una prova del Comune), non entrano nei risultati e sono cancellate dopo 30 giorni;</li>
-  <li><b>verifica dell'identità</b>: la foto non è conservata; l'esito è cancellato dopo 12 mesi, o prima se lo chiedi;</li>
+  <li><b>verifica dell'identità</b>: la foto non è conservata; l'esito è cancellato dopo 12 mesi, o prima se lo chiedi (la concessione monouso
+      <code>verificationUuid</code> per aprire l'app scade dopo 15 minuti);</li>
+  <li><b>cookie tecnici su <code>verifica.ioconto.xyz</code></b>: <code>ic_vs</code> 15 minuti o 2 ore; <code>ic_vp</code> fino a 12 mesi (o 7 giorni per i questionari di prova, cancellabile con «Usa un altro documento»); <code>ic_vr</code> 90 giorni (<a href="#cookie">sezione 7</a>);</li>
   <li><b>copie di sicurezza</b> (cifrate): le cancellazioni vi si riflettono entro 14 giorni;</li>
-  <li><b>sul telefono</b> non restano risposte: solo il codice di ricevuta.</li>
+  <li><b>sul telefono</b> non restano risposte nell'app: solo il codice di ricevuta.</li>
 </ul>
 
-<h2 id="diritti">10. I tuoi diritti</h2>
+<h2 id="diritti">11. I tuoi diritti</h2>
 <p>Puoi chiedere l'accesso, la rettifica, la cancellazione e la limitazione dei tuoi dati e opporti al trattamento (artt. 15-21 GDPR),
 scrivendo al Comune (<a href="mailto:comunecollesanmagno@postecert.it">comunecollesanmagno@postecert.it</a>) o a <a href="mailto:privacy@ic.eu.com">privacy@ic.eu.com</a>.</p>
 <ul>
-  <li><b>Dall'app</b>: nel menu dell'app (la bandierina in alto a destra) › Privacy › «Privacy e risposte ai questionari», oppure «Privacy e risposte» dentro il questionario, poi
-      «Cancella le mie risposte» (risposte, questionari aperti e verifica) o «Cancella la verifica».</li>
-  <li><b>Per email</b>, anche dopo aver disinstallato l'app: poiché non conosciamo il tuo nome, i tuoi dati si trovano solo tramite il codice
-      dell'app. Indica il <b>codice per l'assistenza</b> che trovi nel menu dell'app (la bandierina in alto a destra) › Privacy (nelle versioni meno recenti, il codice dell'app, se l'app te lo
-      mostra): non permette a nessuno di vedere o cancellare i tuoi dati, serve solo per trovarli. Come fare, anche senza il codice:
+  <li><b>Dall'app</b>: nel menu dell'app (la bandierina in alto a destra) › Privacy › «Privacy e risposte ai questionari» › «Cancella le mie risposte»,
+      oppure «Privacy e risposte» dentro il questionario › «Cancella le mie risposte» (cancella risposte, questionari aperti ed eventuale esito
+      della verifica collegata dalla pagina del Comune).</li>
+  <li><b>Dal browser</b> (<code>verifica.ioconto.xyz</code>): nella pagina di verifica già completata è sempre presente il pulsante <b>«Usa un altro documento»</b> per rimuovere il pass <code>ic_vp</code> salvato nel browser del telefono.</li>
+  <li><b>Per email</b>, anche dopo aver disinstallato l'app o chiuso il browser: poiché non conosciamo il tuo nome, i tuoi dati si trovano solo tramite il codice
+      dell'app o della ricevuta. Indica il <b>codice per l'assistenza</b> che trovi nel menu dell'app (la bandierina in alto a destra) › Privacy oppure il <b>codice di ricevuta</b> mostrato alla fine del questionario nel browser: non permette a nessuno di vedere o cancellare i tuoi dati, serve solo per trovarli. Come fare, anche senza il codice:
       <a href="https://ic.eu.com/app/cancellazione">Cancellare i tuoi dati</a>.</li>
 </ul>
 <p>Se ritieni che il trattamento non sia conforme puoi proporre reclamo al <b>Garante per la protezione dei dati personali</b>
 (<a href="https://www.garanteprivacy.it">www.garanteprivacy.it</a>).</p>
 
-<h2 id="eta">11. Età</h2>
+<h2 id="eta">12. Età</h2>
 <p>I questionari sono rivolti ai maggiorenni.</p>
 <footer>
-  <p>Versione 1.2, 26 novembre 2026. L'informativa generale dell'app Io Conto (voti sui decreti, profilo, sito) è alla pagina
+  <p>Versione 1.4, 8 dicembre 2026. L'informativa generale dell'app Io Conto (voti sui decreti, profilo, sito) è alla pagina
   <a href="/app/privacy-policy">Privacy e cookie policy</a>.</p>
 </footer>
 </main>
